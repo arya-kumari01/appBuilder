@@ -1,0 +1,61 @@
+application:
+  actions: actions
+  web: web-src
+  runtimeManifest:
+    packages:
+      appBuilder:
+        license: Apache-2.0
+        actions:
+          generic:
+            function: actions/generic/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+            annotations:
+              require-adobe-auth: true
+              final: true
+          signup:
+            function: actions/signup/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: debug
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
+          login:
+            function: actions/login/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              JWT_SECRET: $JWT_SECRET
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
+          validateToken:
+            function: actions/validateToken/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              JWT_SECRET: $JWT_SECRET
+            annotations:
+              require-adobe-auth: false
+              final: true
+          bulkIngestProducts:
+            function: actions/bulkIngestProducts/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+            annotations:
+              require-adobe-auth: true
+              include-ims-credentials: true
+              final: true
+    database:
+      auto-provision: false
+      region: amer

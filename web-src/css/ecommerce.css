@@ -1,0 +1,156 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #243047;
+}
+
+/* Header */
+
+header {
+  background: linear-gradient(135deg, #263b80, #576bd6);
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+header p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* Main Container */
+
+main {
+  max-width: 450px;
+  margin: 50px auto;
+  padding: 0 15px;
+}
+
+/* Signup, Login and Dashboard */
+
+section {
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+section[hidden] {
+  display: none;
+}
+
+section h2 {
+  text-align: center;
+  color: #263b80;
+  margin-bottom: 25px;
+}
+
+/* Forms */
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+input {
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: 2px solid #576bd6;
+  border-color: #576bd6;
+}
+
+/* Buttons */
+
+button {
+  padding: 12px;
+  background: #4056b5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #263b80;
+}
+
+button:focus-visible {
+  outline: 3px solid #f5a623;
+  outline-offset: 3px;
+}
+
+/* Login / Signup Switch */
+
+section p {
+  text-align: center;
+  margin-top: 20px;
+}
+
+#showLogin,
+#showSignup {
+  background: transparent;
+  color: #4056b5;
+  font-weight: bold;
+  padding: 5px;
+}
+
+#showLogin:hover,
+#showSignup:hover {
+  text-decoration: underline;
+}
+
+/* Messages */
+
+#authMessage {
+  text-align: center;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+/* Dashboard */
+
+#dashboard-section {
+  text-align: center;
+}
+
+#logoutBtn {
+  margin-top: 20px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+  main {
+    margin: 25px auto;
+  }
+
+  section {
+    padding: 25px 20px;
+  }
+
+  header h1 {
+    font-size: 24px;
+  }
+}
