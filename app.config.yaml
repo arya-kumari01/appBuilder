@@ -52,10 +52,61 @@ application:
             runtime: nodejs:22
             inputs:
               LOG_LEVEL: info
+              JWT_SECRET: $JWT_SECRET
             annotations:
-              require-adobe-auth: true
+              require-adobe-auth: false
               include-ims-credentials: true
               final: true
-    database:
-      auto-provision: false
-      region: amer
+          getProducts:
+            function: actions/getProducts/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
+          getProductDetails:
+            function: actions/getProductDetails/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
+          addProduct:
+            function: actions/addProduct/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              JWT_SECRET: $JWT_SECRET
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
+          updateProduct:
+            function: actions/updateProduct/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              JWT_SECRET: $JWT_SECRET
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
+          deleteProduct:
+            function: actions/deleteProduct/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+              JWT_SECRET: $JWT_SECRET
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true

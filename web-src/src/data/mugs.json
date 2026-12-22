@@ -1,0 +1,110 @@
+[
+  {
+    "productId": "MUG001",
+    "name": "Classic Ceramic Coffee Mug",
+    "description": "Elegant ceramic mug for everyday coffee and tea.",
+    "category": "Ceramic",
+    "price": 299,
+    "stock": 50,
+    "imageUrl": "/images/classic-ceramic-mug.jpg"
+  },
+  {
+    "productId": "MUG002",
+    "name": "Pastel Pink Coffee Mug",
+    "description": "Beautiful pastel pink mug with a smooth finish.",
+    "category": "Ceramic",
+    "price": 449,
+    "stock": 40,
+    "imageUrl": "/images/pastel-pink-mug.jpg"
+  },
+  {
+    "productId": "MUG003",
+    "name": "Double-Wall Glass Cup",
+    "description": "Transparent double-wall glass cup for hot beverages.",
+    "category": "Glass",
+    "price": 599,
+    "stock": 30,
+    "imageUrl": "/images/double-wall-glass-cup.jpg"
+  },
+  {
+    "productId": "MUG004",
+    "name": "Insulated Travel Mug",
+    "description": "Insulated travel mug for beverages on the go.",
+    "category": "Travel",
+    "price": 799,
+    "stock": 35,
+    "imageUrl": "/images/insulated-travel-mug.jpg"
+  },
+  {
+    "productId": "MUG005",
+    "name": "Cat-Shaped Coffee Mug",
+    "description": "Cute cat-inspired mug for coffee lovers.",
+    "category": "Novelty",
+    "price": 549,
+    "stock": 25,
+    "imageUrl": "/images/cat-shaped-mug.jpg"
+  },
+  {
+    "productId": "MUG006",
+    "name": "Personalized Photo Mug",
+    "description": "Customizable mug for your favorite photographs.",
+    "category": "Custom",
+    "price": 499,
+    "stock": 45,
+    "imageUrl": "/images/personalized-photo-mug.jpg"
+  },
+  {
+    "productId": "MUG007",
+    "name": "Floral Tea Cup",
+    "description": "Delicate floral-patterned cup for tea lovers.",
+    "category": "Designer",
+    "price": 399,
+    "stock": 30,
+    "imageUrl": "/images/floral-tea-cup.jpg"
+  },
+  {
+    "productId": "MUG008",
+    "name": "Minimalist Matte Mug",
+    "description": "Modern matte-finish mug with minimalist styling.",
+    "category": "Ceramic",
+    "price": 459,
+    "stock": 40,
+    "imageUrl": "/images/minimalist-matte-mug.jpg"
+  },
+  {
+    "productId": "MUG009",
+    "name": "Heart-Handle Mug",
+    "description": "Romantic ceramic mug with a heart-shaped handle.",
+    "category": "Designer",
+    "price": 529,
+    "stock": 28,
+    "imageUrl": "/images/heart-handle-mug.jpg"
+  },
+  {
+    "productId": "MUG010",
+    "name": "Espresso Cup Set",
+    "description": "Compact espresso cup set for coffee enthusiasts.",
+    "category": "Ceramic",
+    "price": 699,
+    "stock": 20,
+    "imageUrl": "/images/espresso-cup-set.jpg"
+  },
+  {
+    "productId": "MUG011",
+    "name": "Stainless Steel Travel Cup",
+    "description": "Durable stainless steel cup for daily travel.",
+    "category": "Travel",
+    "price": 899,
+    "stock": 35,
+    "imageUrl": "/images/stainless-steel-cup.jpg"
+  },
+  {
+    "productId": "MUG012",
+    "name": "Vintage Coffee Mug",
+    "description": "Retro-inspired coffee mug with a classic design.",
+    "category": "Designer",
+    "price": 649,
+    "stock": 25,
+    "imageUrl": "/images/vintage-coffee-mug.jpg"
+  }
+]

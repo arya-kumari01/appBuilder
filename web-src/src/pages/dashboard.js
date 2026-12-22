@@ -39,6 +39,24 @@ window.onload = async () => {
     dashboardContent.style.visibility = 'visible'
     showFlashMessage(authMessage)
 
+    // Show product management link only to admins
+    try {
+      const payload = JSON.parse(
+        atob(
+          token.split('.')[1]
+            .replace(/-/g, '+')
+            .replace(/_/g, '/')
+        )
+      )
+
+      if (payload.role === 'admin') {
+        document.getElementById('adminNavigation').hidden = false
+      }
+
+    } catch (error) {
+      console.error('Unable to read user role:', error)
+    }
+
     // Step 5: Preserve logout functionality
     document.getElementById('logoutBtn').addEventListener('click', () => {
       clearToken()

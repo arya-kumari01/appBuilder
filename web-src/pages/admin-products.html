@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Product Management</title>
+</head>
+
+<body>
+  <main>
+    <h1>☕ Mugs & Cups Store</h1>
+    <h2>Admin Product Management</h2>
+
+    <p>Upload a JSON file to add multiple products.</p>
+
+    <section id="adminContent" hidden>
+      <label for="productFile">Select Product JSON File:</label>
+
+      <input
+        type="file"
+        id="productFile"
+        accept=".json,application/json"
+      >
+
+      <br><br>
+
+      <button type="button" id="uploadBtn">
+        Upload Products
+      </button>
+
+      <p id="uploadMessage" role="status"></p>
+
+      <hr>
+
+      <h3>Add New Product</h3>
+
+      <form id="addProductForm">
+        <input id="addId" placeholder="Product ID" required>
+        <input id="addName" placeholder="Product Name" required>
+        <input id="addDescription" placeholder="Description" required>
+        <input id="addCategory" placeholder="Category" required>
+
+        <input id="addPrice" type="number"
+               placeholder="Price" min="0" step="0.01" required>
+
+        <input id="addStock" type="number"
+               placeholder="Stock" min="0" step="1" required>
+
+        <input id="addImage" placeholder="Image URL" required>
+
+        <button type="submit">Add Product</button>
+      </form>
+
+      <p id="addMessage" role="status"></p>
+
+      <hr>
+
+      <h3>Update Product</h3>
+
+      <form id="updateProductForm">
+        <input id="updateId"
+               placeholder="Existing Product ID" required>
+
+        <input id="updateName"
+               placeholder="New Product Name">
+
+        <input id="updatePrice"
+               type="number"
+               placeholder="New Price" min="0" step="0.01">
+
+        <input id="updateStock"
+               type="number"
+               placeholder="New Stock" min="0" step="1">
+
+        <button type="submit">Update Product</button>
+      </form>
+
+      <p id="updateMessage" role="status"></p>
+
+      <hr>
+
+      <h3>Delete Product</h3>
+
+      <form id="deleteProductForm">
+        <input id="deleteId"
+               placeholder="Product ID to Delete" required>
+
+        <button type="submit">
+          Delete Product
+        </button>
+      </form>
+
+      <p id="deleteMessage" role="status"></p>
+    </section>
+
+    <p id="authMessage" role="status">
+      Verifying administrator access...
+    </p>
+
+    <br>
+
+    <a href="./dashboard.html">Back to Dashboard</a>
+  </main>
+
+  <script type="module" src="../src/pages/admin-products.js"></script>
+</body>
+</html>

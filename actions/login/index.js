@@ -121,19 +121,21 @@ async function main(params) {
     }
 
     // Step 8: Generate customer authentication token
-    const customerToken = jwt.sign(
-      {
-        sub: String(user._id),
-        email: user.email
-      },
-      params.JWT_SECRET,
-      {
-        algorithm: 'HS256',
-        expiresIn: '1h',
-        issuer: 'aryaEcommAppBuilder',
-        audience: 'aryaEcommCustomers'
-      }
-    )
+    // Step 8: Generate customer authentication token
+const customerToken = jwt.sign(
+  {
+    sub: String(user._id),
+    email: user.email,
+    role: user.role === 'admin' ? 'admin' : 'customer'
+  },
+  params.JWT_SECRET,
+  {
+    algorithm: 'HS256',
+    expiresIn: '1h',
+    issuer: 'aryaEcommAppBuilder',
+    audience: 'aryaEcommCustomers'
+  }
+)
 
     // Step 9: Return successful login response
     return {
