@@ -77,6 +77,16 @@ application:
               require-adobe-auth: false
               include-ims-credentials: true
               final: true
+          graphql:
+            function: actions/graphql/index.js
+            web: 'yes'
+            runtime: nodejs:22
+            inputs:
+              LOG_LEVEL: info
+            annotations:
+              require-adobe-auth: false
+              include-ims-credentials: true
+              final: true
           addProduct:
             function: actions/addProduct/index.js
             web: 'yes'

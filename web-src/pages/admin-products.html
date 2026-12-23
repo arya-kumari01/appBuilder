@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Admin Product Management</title>
+
+  <link rel="stylesheet" href="../css/admin-products.css">
 </head>
 
 <body>
@@ -15,6 +17,37 @@
     <p>Upload a JSON file to add multiple products.</p>
 
     <section id="adminContent" hidden>
+      <h3>Bulk Upload Products</h3>
+
+      <div class="bulk-help">
+        <details>
+          <summary>How to Bulk Upload Products</summary>
+
+          <ol>
+            <li>Download the sample JSON file.</li>
+            <li>Edit it with your own product details.</li>
+            <li>Save it as a <code>.json</code> file.</li>
+            <li>Select the file below and click <strong>Upload Products</strong>.</li>
+          </ol>
+
+          <p>
+            Each <code>productId</code> must be unique (letters, numbers,
+            <code>-</code> or <code>_</code>, up to 40 characters) and must not
+            already exist in the store. You can upload 1 to 100 products at once.
+          </p>
+
+          <p>
+            <strong>Images:</strong> New products require images to be
+            configured separately before they appear with pictures in the
+            storefront.
+          </p>
+        </details>
+
+        <button type="button" id="downloadSampleBtn">
+          Download Sample JSON
+        </button>
+      </div>
+
       <label for="productFile">Select Product JSON File:</label>
 
       <input

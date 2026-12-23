@@ -58,21 +58,35 @@ async function main(params) {
       };
     }
 
-    // Step 5: Count matching products
-    const totalProducts = await products.countDocuments(filter);
-
-    // Step 6: Apply sorting and pagination
+    // Step 5 & 6: Count matching products and fetch the requested page
+    // concurrently. allSettled makes sure BOTH have finished (successfully or
+    // not) before we continue, so client.close() in `finally` never runs
+    // while a request is still in flight.
     const skip = (page - 1) * limit;
 
-    const result = await products
-      .find(filter)
-      .sort({
-        [sortBy]: sortOrder,
-        productId: 1,
-      })
-      .skip(skip)
-      .limit(limit)
-      .toArray();
+    const [countOutcome, findOutcome] = await Promise.allSettled([
+      products.countDocuments(filter),
+      products
+        .find(filter)
+        .sort({
+          [sortBy]: sortOrder,
+          productId: 1,
+        })
+        .skip(skip)
+        .limit(limit)
+        .toArray(),
+    ]);
+
+    if (countOutcome.status === "rejected") {
+      throw countOutcome.reason;
+    }
+
+    if (findOutcome.status === "rejected") {
+      throw findOutcome.reason;
+    }
+
+    const totalProducts = countOutcome.value;
+    const result = findOutcome.value;
 
     // Step 7: Return product data
     return {

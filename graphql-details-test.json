@@ -1,0 +1,6 @@
+﻿{
+    "query":  "query GetProduct($id: String!) { product(productId: $id) { productId name description category price stock } }",
+    "variables":  {
+                      "id":  "MUG001"
+                  }
+}

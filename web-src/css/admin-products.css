@@ -1,0 +1,227 @@
+/* Admin Product Management page */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 24px;
+  background: #faf7f3;
+  color: #33251e;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  margin: 0 0 6px;
+  color: #5d4037;
+}
+
+h2 {
+  text-align: center;
+  margin: 0 0 20px;
+  font-weight: normal;
+  color: #795548;
+}
+
+main > p {
+  text-align: center;
+}
+
+/* Admin panel card (display is not set, so the hidden attribute still works) */
+#adminContent {
+  background: white;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #00000015;
+}
+
+#adminContent h3 {
+  margin: 0 0 14px;
+  color: #5d4037;
+}
+
+#adminContent hr {
+  border: 0;
+  border-top: 1px solid #e6dcd3;
+  margin: 28px 0 22px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+/* Form controls */
+input, button {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+input:focus {
+  outline: 2px solid #795548;
+  outline-offset: 1px;
+  border-color: #795548;
+}
+
+input[type="file"] {
+  width: 100%;
+  background: #faf7f3;
+}
+
+button {
+  cursor: pointer;
+  background: #795548;
+  border-color: #795548;
+  color: white;
+}
+
+button:hover:not(:disabled) {
+  background: #5d4037;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Add / Update / Delete forms: two columns, one on small screens */
+#addProductForm,
+#updateProductForm,
+#deleteProductForm {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+#addProductForm input,
+#updateProductForm input,
+#deleteProductForm input {
+  width: 100%;
+}
+
+#addProductForm button,
+#updateProductForm button,
+#deleteProductForm button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+/* Delete is a destructive action */
+#deleteProductForm button {
+  background: #b3261e;
+  border-color: #b3261e;
+}
+
+#deleteProductForm button:hover:not(:disabled) {
+  background: #8c1d18;
+}
+
+/* Status messages */
+[role="status"] {
+  min-height: 1.2em;
+  margin: 12px 0 0;
+}
+
+#authMessage {
+  text-align: center;
+}
+
+main > a {
+  color: #795548;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  body {
+    padding: 14px;
+  }
+
+  #adminContent {
+    padding: 16px;
+  }
+
+  #addProductForm,
+  #updateProductForm,
+  #deleteProductForm {
+    grid-template-columns: 1fr;
+  }
+
+  #addProductForm button,
+  #updateProductForm button,
+  #deleteProductForm button,
+  #uploadBtn {
+    width: 100%;
+  }
+}
+
+/* Bulk upload instructions */
+.bulk-help {
+  background: #faf7f3;
+  border: 1px solid #eadfd5;
+  border-left: 4px solid #795548;
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+
+.bulk-help p {
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.bulk-help ol {
+  margin: 0 0 12px;
+  padding-left: 22px;
+  line-height: 1.6;
+}
+
+.bulk-help code {
+  background: white;
+  border: 1px solid #eadfd5;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.9em;
+  color: #5d4037;
+}
+
+/* Secondary (outlined) button so it does not compete with Upload */
+#downloadSampleBtn {
+  background: white;
+  color: #795548;
+  border-color: #795548;
+}
+
+#downloadSampleBtn:hover:not(:disabled) {
+  background: #efe6de;
+}
+
+@media (max-width: 600px) {
+  #downloadSampleBtn {
+    width: 100%;
+  }
+}
+
+/* Collapsible bulk-upload instructions */
+.bulk-help summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #5d4037;
+}
+
+.bulk-help details[open] summary {
+  margin-bottom: 10px;
+}
+
+.bulk-help details + button {
+  margin-top: 12px;
+}

@@ -48,9 +48,15 @@ async function main(params) {
       {
         algorithms: ['HS256'],
         issuer: 'aryaEcommAppBuilder',
-        audience: 'aryaEcommCustomers'
+        audience: 'aryaEcommCustomers',
+        maxAge: '1h'
       }
     )
+
+    // Reject tokens without a valid numeric expiration claim
+    if (typeof decoded.exp !== 'number' || !Number.isFinite(decoded.exp)) {
+      throw new jwt.JsonWebTokenError('exp claim required')
+    }
 
     // Step 5: Return validation result
     return {

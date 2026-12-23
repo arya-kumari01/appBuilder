@@ -1,0 +1,140 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #faf7f3;
+  color: #33251e;
+  margin: 0;
+  padding: 16px 30px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.product {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #00000015;
+}
+
+.price {
+  color: #795548;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+a {
+  color: #795548;
+}
+
+/* Page header: centred title, "Back to Products" at the top-right */
+header {
+  position: relative;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  margin: 0;
+  line-height: 44px;
+  color: #5d4037;
+}
+
+header a.back-link {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-block;
+  padding: 12px 20px;
+  background: #795548;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+header a.back-link:hover {
+  background: #5d4037;
+}
+
+/* Two columns once the product has loaded: image left, details right.
+   The script adds the image and text as direct children of .product. */
+.product:has(> img:not([style*="none"])) {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  grid-template-rows: repeat(5, max-content) 1fr;
+  column-gap: 40px;
+}
+
+.product > img {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: start;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #faf7f3;
+  border: 1px solid #eadfd5;
+  border-radius: 8px;
+}
+
+.product:has(> img:not([style*="none"])) > :not(img) {
+  grid-column: 2;
+}
+
+.product h2 {
+  margin: 0 0 12px;
+  font-size: 30px;
+  color: #5d4037;
+}
+
+.product p {
+  margin: 0 0 14px;
+  line-height: 1.6;
+}
+
+.product .price {
+  margin: 6px 0 14px;
+}
+
+/* Single column on tablets and phones */
+@media (max-width: 700px) {
+  body {
+    padding: 12px 16px;
+  }
+
+  header a.back-link {
+    position: static;
+    display: block;
+    width: fit-content;
+    margin: 0 0 16px auto;
+  }
+
+  .product {
+    padding: 16px;
+  }
+
+  header h1 {
+    line-height: 1.25;
+  }
+
+  .product:has(> img:not([style*="none"])) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .product > img {
+    grid-row: auto;
+    margin: 0 auto 20px;
+  }
+
+  .product:has(> img:not([style*="none"])) > :not(img) {
+    grid-column: 1;
+  }
+
+  .product h2 {
+    font-size: 24px;
+  }
+}

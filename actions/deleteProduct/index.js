@@ -41,7 +41,8 @@ async function main(params) {
       decoded = jwt.verify(match[1], params.JWT_SECRET, {
         algorithms: ['HS256'],
         issuer: 'aryaEcommAppBuilder',
-        audience: 'aryaEcommCustomers'
+        audience: 'aryaEcommCustomers',
+        maxAge: '1h'
       })
     } catch (error) {
       return {
@@ -53,7 +54,9 @@ async function main(params) {
     if (
       !decoded ||
       typeof decoded.email !== 'string' ||
-      !decoded.email
+      !decoded.email ||
+      typeof decoded.exp !== 'number' ||
+      !Number.isFinite(decoded.exp)
     ) {
       return {
         statusCode: 401,

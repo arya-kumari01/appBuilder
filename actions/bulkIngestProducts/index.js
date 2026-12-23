@@ -40,6 +40,7 @@ async function main(params) {
         algorithms: ["HS256"],
         issuer: "aryaEcommAppBuilder",
         audience: "aryaEcommCustomers",
+        maxAge: "1h",
       });
     } catch (error) {
       return {
@@ -48,7 +49,13 @@ async function main(params) {
       };
     }
 
-    if (!decoded || typeof decoded.sub !== "string" || !decoded.sub) {
+    if (
+      !decoded ||
+      typeof decoded.sub !== "string" ||
+      !decoded.sub ||
+      typeof decoded.exp !== "number" ||
+      !Number.isFinite(decoded.exp)
+    ) {
       return {
         statusCode: 401,
         body: { error: "Invalid token identity" },

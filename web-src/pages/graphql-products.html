@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>GraphQL Products | Mugs & Cups Store</title>
+
+  <link rel="stylesheet" href="../css/products.css">
+
+  <script
+    type="module"
+    src="../src/pages/graphql-products.js">
+  </script>
+</head>
+
+<body>
+
+  <header>
+    <h1>☕ Mugs & Cups Store</h1>
+    <p>GraphQL Product Explorer</p>
+  </header>
+
+  <main>
+
+    <h2>Explore Products Using GraphQL</h2>
+
+    <section>
+      <label for="searchInput">Search Products</label>
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search mugs..."
+      >
+
+      <button type="button" id="searchBtn">
+        Search
+      </button>
+    </section>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <section id="productContainer"></section>
+
+    <section id="productDetails" hidden>
+      <h2>Product Details</h2>
+      <div id="detailsContent"></div>
+    </section>
+
+    <p>
+      <a href="./dashboard.html">Back to Dashboard</a>
+    </p>
+
+  </main>
+
+</body>
+</html>

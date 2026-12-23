@@ -5,6 +5,60 @@ import {
   redirectWithMessage
 } from '../lib/auth.js'
 
+// Mirrors the backend rules in actions/bulkIngestProducts so mistakes are
+// reported clearly before anything is sent. The server still validates.
+function validateBulkProducts(products) {
+  if (products.length > 100) {
+    return 'You can upload at most 100 products at once.'
+  }
+
+  const seen = new Set()
+
+  for (let i = 0; i < products.length; i++) {
+    const p = products[i]
+    const label = `Product ${i + 1}`
+
+    if (!p || typeof p !== 'object' || Array.isArray(p)) {
+      return `${label}: must be an object.`
+    }
+
+    if (
+      typeof p.productId !== 'string' ||
+      !/^[A-Za-z0-9_-]{1,40}$/.test(p.productId)
+    ) {
+      return `${label}: productId must be 1-40 characters (letters, numbers, - or _).`
+    }
+
+    if (seen.has(p.productId)) {
+      return `${label}: duplicate productId "${p.productId}" in the file.`
+    }
+    seen.add(p.productId)
+
+    const id = `${label} (${p.productId})`
+
+    if (typeof p.name !== 'string' || !p.name.trim()) {
+      return `${id}: name is required.`
+    }
+    if (typeof p.description !== 'string') {
+      return `${id}: description must be text.`
+    }
+    if (typeof p.category !== 'string' || !p.category.trim()) {
+      return `${id}: category is required.`
+    }
+    if (typeof p.price !== 'number' || !Number.isFinite(p.price) || p.price < 0) {
+      return `${id}: price must be a number, 0 or more.`
+    }
+    if (!Number.isSafeInteger(p.stock) || p.stock < 0) {
+      return `${id}: stock must be a whole number, 0 or more.`
+    }
+    if (typeof p.imageUrl !== 'string') {
+      return `${id}: imageUrl must be text.`
+    }
+  }
+
+  return null
+}
+
 window.onload = async () => {
   const token = getToken()
 
@@ -89,6 +143,12 @@ window.onload = async () => {
         throw new Error('JSON must contain a non-empty product array.')
       }
 
+      const problem = validateBulkProducts(products)
+
+      if (problem) {
+        throw new Error(problem)
+      }
+
       const response = await fetch(actions.bulkIngestProducts, {
         method: 'POST',
         headers: {
@@ -115,6 +175,38 @@ window.onload = async () => {
       uploadBtn.disabled = false
     }
   })
+
+  // DOWNLOAD SAMPLE JSON
+  const SAMPLE_PRODUCTS = [
+    {
+      productId: 'SAMPLE-MUG-001',
+      name: 'Sample Ceramic Mug',
+      description: 'A glossy 350 ml ceramic mug, ideal for coffee or tea.',
+      category: 'Ceramic',
+      price: 399,
+      stock: 25,
+      imageUrl: '/images/sample-ceramic-mug.jpg'
+    }
+  ]
+
+  document
+    .getElementById('downloadSampleBtn')
+    .addEventListener('click', () => {
+      const blob = new Blob(
+        [JSON.stringify(SAMPLE_PRODUCTS, null, 2)],
+        { type: 'application/json' }
+      )
+      const url = URL.createObjectURL(blob)
+
+      const link = document.createElement('a')
+      link.href = url
+      link.download = 'sample-products.json'
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+
+      URL.revokeObjectURL(url)
+    })
 
   // ADD PRODUCT
   const addForm = document.getElementById('addProductForm')
