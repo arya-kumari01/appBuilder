@@ -1,18 +1,30 @@
-const images = {
-  MUG001: new URL('../../images/classic-ceramic-mug.jpg', import.meta.url),
-  MUG002: new URL('../../images/pastel-pink-mug.jpg', import.meta.url),
-  MUG003: new URL('../../images/double-wall-glass-cup.jpg', import.meta.url),
-  MUG004: new URL('../../images/insulated-travel-mug.jpg', import.meta.url),
-  MUG005: new URL('../../images/cat-shaped-mug.jpg', import.meta.url),
-  MUG006: new URL('../../images/personalized-photo-mug.jpg', import.meta.url),
-  MUG007: new URL('../../images/floral-tea-cup.jpg', import.meta.url),
-  MUG008: new URL('../../images/minimalist-matte-mug.jpg', import.meta.url),
-  MUG009: new URL('../../images/heart-handle-mug.jpg', import.meta.url),
-  MUG010: new URL('../../images/espresso-cup-set.jpg', import.meta.url),
-  MUG011: new URL('../../images/stainless-steel-cup.jpg', import.meta.url),
-  MUG012: new URL('../../images/vintage-coffee-mug.jpg', import.meta.url)
+// Shown when a product has no usable image
+const PLACEHOLDER = new URL('../../images/placeholder.svg', import.meta.url).href
+
+// Only absolute https:// URLs (up to 500 characters) are used from the database
+function isHttpsUrl(value) {
+  if (typeof value !== 'string' || value.length > 500) return false
+
+  try {
+    return new URL(value).protocol === 'https:'
+  } catch {
+    return false
+  }
 }
 
-export function getProductImage(productId) {
-  return images[productId]?.href || ''
+// Images come from the database (imageUrl). A missing or invalid URL shows the
+// placeholder. productId is kept so existing callers do not need to change.
+export function getProductImage(productId, imageUrl) {
+  return isHttpsUrl(imageUrl) ? imageUrl : PLACEHOLDER
+}
+
+// Use as the <img> error handler. If the database URL fails to load, show the
+// placeholder; hide the image only if even the placeholder fails.
+export function handleImageError(image) {
+  if (image.src !== PLACEHOLDER) {
+    image.src = PLACEHOLDER
+    return
+  }
+
+  image.style.display = 'none'
 }

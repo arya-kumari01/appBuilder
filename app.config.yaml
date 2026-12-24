@@ -6,15 +6,6 @@ application:
       appBuilder:
         license: Apache-2.0
         actions:
-          generic:
-            function: actions/generic/index.js
-            web: 'yes'
-            runtime: nodejs:22
-            inputs:
-              LOG_LEVEL: debug
-            annotations:
-              require-adobe-auth: true
-              final: true
           signup:
             function: actions/signup/index.js
             web: 'yes'
@@ -77,16 +68,6 @@ application:
               require-adobe-auth: false
               include-ims-credentials: true
               final: true
-          graphql:
-            function: actions/graphql/index.js
-            web: 'yes'
-            runtime: nodejs:22
-            inputs:
-              LOG_LEVEL: info
-            annotations:
-              require-adobe-auth: false
-              include-ims-credentials: true
-              final: true
           addProduct:
             function: actions/addProduct/index.js
             web: 'yes'
@@ -120,3 +101,6 @@ application:
               require-adobe-auth: false
               include-ims-credentials: true
               final: true
+    database:
+      auto-provision: false
+      region: amer

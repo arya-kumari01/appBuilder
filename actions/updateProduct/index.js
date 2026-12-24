@@ -3,6 +3,8 @@ const { Core } = require('@adobe/aio-sdk')
 const { generateAccessToken } = Core.AuthClient
 const libDb = require('@adobe/aio-lib-db')
 
+const { isValidImageUrl } = require('../validators')
+
 async function main(params) {
   let client
 
@@ -148,6 +150,13 @@ async function main(params) {
         }
 
         updates[field] = value.trim()
+
+        if (field === 'imageUrl' && !isValidImageUrl(updates[field])) {
+          return {
+            statusCode: 400,
+            body: { error: 'Invalid imageUrl' }
+          }
+        }
       }
 
       if (field === 'price') {

@@ -3,6 +3,8 @@ const { Core } = require("@adobe/aio-sdk");
 const { generateAccessToken } = Core.AuthClient;
 const libDb = require("@adobe/aio-lib-db");
 
+const { isValidImageUrl } = require("../validators");
+
 async function main(params) {
   let client;
 
@@ -128,7 +130,7 @@ async function main(params) {
         product.price < 0 ||
         !Number.isSafeInteger(product.stock) ||
         product.stock < 0 ||
-        typeof product.imageUrl !== "string"
+        !isValidImageUrl(product.imageUrl)
       ) {
         return {
           statusCode: 400,

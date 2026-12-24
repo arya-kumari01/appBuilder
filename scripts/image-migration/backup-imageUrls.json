@@ -1,0 +1,116 @@
+{
+  "createdAt": "2026-12-24T07:08:52.248Z",
+  "source": "getProducts (read-only)",
+  "imageUrls": {
+    "MUG001": "/images/classic-ceramic-mug.jpg",
+    "MUG002": "/images/pastel-pink-mug.jpg",
+    "MUG003": "/images/double-wall-glass-cup.jpg",
+    "MUG004": "/images/insulated-travel-mug.jpg",
+    "MUG005": "/images/cat-shaped-mug.jpg",
+    "MUG006": "/images/personalized-photo-mug.jpg",
+    "MUG007": "/images/floral-tea-cup.jpg",
+    "MUG008": "/images/minimalist-matte-mug.jpg",
+    "MUG009": "/images/heart-handle-mug.jpg",
+    "MUG010": "/images/espresso-cup-set.jpg",
+    "MUG011": "/images/stainless-steel-cup.jpg",
+    "MUG012": "/images/vintage-coffee-mug.jpg"
+  },
+  "snapshot": {
+    "MUG001": {
+      "name": "Classic Ceramic Coffee Mug",
+      "description": "Elegant ceramic mug for everyday coffee and tea.",
+      "category": "Ceramic",
+      "price": 299,
+      "currency": "INR",
+      "stock": 50
+    },
+    "MUG002": {
+      "name": "Pastel Pink Coffee Mug",
+      "description": "Beautiful pastel pink mug with a smooth finish.",
+      "category": "Ceramic",
+      "price": 449,
+      "currency": "INR",
+      "stock": 40
+    },
+    "MUG003": {
+      "name": "Double-Wall Glass Cup",
+      "description": "Transparent double-wall glass cup for hot beverages.",
+      "category": "Glass",
+      "price": 599,
+      "currency": "INR",
+      "stock": 30
+    },
+    "MUG004": {
+      "name": "Insulated Travel Mug",
+      "description": "Insulated travel mug for beverages on the go.",
+      "category": "Travel",
+      "price": 799,
+      "currency": "INR",
+      "stock": 35
+    },
+    "MUG005": {
+      "name": "Cat-Shaped Coffee Mug",
+      "description": "Cute cat-inspired mug for coffee lovers.",
+      "category": "Novelty",
+      "price": 549,
+      "currency": "INR",
+      "stock": 25
+    },
+    "MUG006": {
+      "name": "Personalized Photo Mug",
+      "description": "Customizable mug for your favorite photographs.",
+      "category": "Custom",
+      "price": 499,
+      "currency": "INR",
+      "stock": 45
+    },
+    "MUG007": {
+      "name": "Floral Tea Cup",
+      "description": "Delicate floral-patterned cup for tea lovers.",
+      "category": "Designer",
+      "price": 399,
+      "currency": "INR",
+      "stock": 30
+    },
+    "MUG008": {
+      "name": "Minimalist Matte Mug",
+      "description": "Modern matte-finish mug with minimalist styling.",
+      "category": "Ceramic",
+      "price": 459,
+      "currency": "INR",
+      "stock": 40
+    },
+    "MUG009": {
+      "name": "Heart-Handle Mug",
+      "description": "Romantic ceramic mug with a heart-shaped handle.",
+      "category": "Designer",
+      "price": 529,
+      "currency": "INR",
+      "stock": 28
+    },
+    "MUG010": {
+      "name": "Espresso Cup Set",
+      "description": "Compact espresso cup set for coffee enthusiasts.",
+      "category": "Ceramic",
+      "price": 699,
+      "currency": "INR",
+      "stock": 20
+    },
+    "MUG011": {
+      "name": "Stainless Steel Travel Cup",
+      "description": "Durable stainless steel cup for daily travel.",
+      "category": "Travel",
+      "price": 899,
+      "currency": "INR",
+      "stock": 35
+    },
+    "MUG012": {
+      "name": "Vintage Coffee Mug",
+      "description": "Retro-inspired coffee mug with a classic design.",
+      "category": "Designer",
+      "price": 649,
+      "currency": "INR",
+      "stock": 25
+    }
+  }
+}

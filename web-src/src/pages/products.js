@@ -1,5 +1,8 @@
 import actions from '../config.json'
-import { getProductImage } from '../lib/productImages.js'
+import { getProductImage, handleImageError } from '../lib/productImages.js'
+import { initSiteNav } from '../lib/siteNav.js'
+
+initSiteNav()
 
 // Pagination settings
 let currentPage = 1
@@ -81,13 +84,11 @@ function displayProducts(products) {
     card.className = 'product-card'
 
     const image = document.createElement('img')
-    image.src = getProductImage(product.productId)
+    image.src = getProductImage(product.productId, product.imageUrl)
     image.alt = product.name
     image.loading = 'lazy'
 
-    image.onerror = () => {
-      image.style.display = 'none'
-    }
+    image.onerror = () => handleImageError(image, product.productId)
 
     const name = document.createElement('h3')
     name.textContent = product.name

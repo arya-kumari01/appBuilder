@@ -1,5 +1,4 @@
 const userSchema = require('../schemas/users.schema')
-const productSchema = require('../schemas/products.schema')
 
 // Validate a document against our basic schema rules
 function validateSchema(data, schema) {
@@ -60,11 +59,26 @@ function validateUser(user) {
   return validateSchema(user, userSchema)
 }
 
-function validateProduct(product) {
-  return validateSchema(product, productSchema)
+// Product image URLs: an https:// URL (up to 500 characters) or a legacy
+// "/images/<file>" path that existing records use. Empty means "no image".
+function isValidImageUrl(value) {
+  if (typeof value !== 'string' || value.length > 500) return false
+  if (value === '') return true
+
+  // Legacy paths stored on the original 12 products
+  if (/^\/images\/[A-Za-z0-9._-]+$/.test(value)) return true
+
+  if (/\s/.test(value)) return false
+
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' && url.hostname.length > 0
+  } catch {
+    return false
+  }
 }
 
 module.exports = {
   validateUser,
-  validateProduct
+  isValidImageUrl
 }

@@ -1,6 +1,0 @@
-﻿{
-    "query":  "query GetProductWithFragment($id: String!) { product(productId: $id) { ...ProductFields description stock } } fragment ProductFields on Product { productId name category price }",
-    "variables":  {
-                      "id":  "MUG001"
-                  }
-}

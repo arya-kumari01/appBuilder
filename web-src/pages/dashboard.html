@@ -12,7 +12,7 @@
   <script src="../src/pages/dashboard.js" type="module"></script>
 </head>
 
-<body>
+<body class="dashboard-page">
 
   <header>
     <h1>Secure E-Commerce</h1>
@@ -31,23 +31,21 @@
 
       <p>Explore our collection of mugs and cups.</p>
 
-      <a href="./products.html">
-        Browse Products
-      </a>
-
-      <br><br>
-
-      <div id="adminNavigation" hidden>
-        <a href="./admin-products.html">
-          Manage Products (Admin)
+      <nav class="dashboard-actions">
+        <a class="action-link" href="./products.html">
+          Browse Products
         </a>
-      </div>
 
-      <br>
+        <div id="adminNavigation" hidden>
+          <a class="action-link secondary" href="./admin-products.html">
+            Manage Products (Admin)
+          </a>
+        </div>
 
-      <button type="button" id="logoutBtn">
-        Logout
-      </button>
+        <button type="button" id="logoutBtn">
+          Logout
+        </button>
+      </nav>
 
     </section>
 

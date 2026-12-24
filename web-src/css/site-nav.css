@@ -1,0 +1,59 @@
+/* Simple top navigation bar shared by the product list and product details pages.
+   Each page sets --page-pad to its own body side padding so the bar spans the full width. */
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 calc(var(--page-pad) * -1) 24px;
+  padding: 14px var(--page-pad);
+  background: #ffffff;
+  border-bottom: 3px solid #795548;
+  box-shadow: 0 2px 8px #00000012;
+}
+
+.site-nav .brand {
+  font-size: 20px;
+  font-weight: bold;
+  color: #5d4037;
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav li[hidden] {
+  display: none;
+}
+
+.site-nav a.nav-link,
+.site-nav button.nav-link {
+  display: inline-block;
+  padding: 8px 14px;
+  background: transparent;
+  color: #5d4037;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.site-nav a.nav-link:hover,
+.site-nav button.nav-link:hover {
+  background: #f1e8e2;
+}
+
+.site-nav a.nav-link[aria-current="page"] {
+  background: #795548;
+  color: #ffffff;
+}

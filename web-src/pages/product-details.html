@@ -6,14 +6,23 @@
   <title>Mugs & Cups | Product Details</title>
 
   <link rel="stylesheet" href="../css/product-details.css">
+  <link rel="stylesheet" href="../css/site-nav.css">
 </head>
 
 <body>
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="./products.html">☕ Mugs &amp; Cups Store</a>
+    <ul>
+      <li><a class="nav-link" href="./dashboard.html">Dashboard</a></li>
+      <li><a class="nav-link" href="./products.html">Products</a></li>
+      <li id="navAdmin" hidden><a class="nav-link" href="./admin-products.html">Manage Products</a></li>
+      <li id="navLogin" hidden><a class="nav-link" href="./login.html">Login</a></li>
+      <li id="navLogout" hidden><button type="button" class="nav-link">Logout</button></li>
+    </ul>
+  </nav>
+
   <main>
-    <header>
-      <a class="back-link" href="./products.html">← Back to Products</a>
-      <h1>☕ Mugs & Cups Store</h1>
-    </header>
+    <a class="back-link" href="./products.html">← Back to Products</a>
 
     <section class="product" id="productDetails">
       <p>Loading product details...</p>

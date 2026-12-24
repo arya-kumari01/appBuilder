@@ -1,6 +1,0 @@
-﻿{
-    "query":  "query SearchProducts($term: String) { products(search: $term) { productId name price category } }",
-    "variables":  {
-                      "term":  "ceramic"
-                  }
-}

@@ -3,7 +3,8 @@ body {
   background: #faf7f3;
   color: #33251e;
   margin: 0;
-  padding: 16px 30px;
+  --page-pad: 30px;
+  padding: 0 var(--page-pad) 16px;
 }
 
 main {
@@ -28,34 +29,16 @@ a {
   color: #795548;
 }
 
-/* Page header: centred title, "Back to Products" at the top-right */
-header {
-  position: relative;
-  text-align: center;
-  margin-bottom: 16px;
-}
-
-header h1 {
-  margin: 0;
-  line-height: 44px;
-  color: #5d4037;
-}
-
-header a.back-link {
-  position: absolute;
-  top: 0;
-  right: 0;
+/* "Back to Products" link above the product */
+a.back-link {
   display: inline-block;
-  padding: 12px 20px;
-  background: #795548;
-  color: white;
-  text-decoration: none;
-  border-radius: 6px;
+  margin-bottom: 16px;
   font-weight: 500;
+  text-decoration: none;
 }
 
-header a.back-link:hover {
-  background: #5d4037;
+a.back-link:hover {
+  text-decoration: underline;
 }
 
 /* Two columns once the product has loaded: image left, details right.
@@ -102,22 +85,11 @@ header a.back-link:hover {
 /* Single column on tablets and phones */
 @media (max-width: 700px) {
   body {
-    padding: 12px 16px;
-  }
-
-  header a.back-link {
-    position: static;
-    display: block;
-    width: fit-content;
-    margin: 0 0 16px auto;
+    --page-pad: 16px;
   }
 
   .product {
     padding: 16px;
-  }
-
-  header h1 {
-    line-height: 1.25;
   }
 
   .product:has(> img:not([style*="none"])) {

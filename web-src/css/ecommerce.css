@@ -108,19 +108,6 @@ section p {
   margin-top: 20px;
 }
 
-#showLogin,
-#showSignup {
-  background: transparent;
-  color: #4056b5;
-  font-weight: bold;
-  padding: 5px;
-}
-
-#showLogin:hover,
-#showSignup:hover {
-  text-decoration: underline;
-}
-
 /* Messages */
 
 #authMessage {
@@ -135,8 +122,63 @@ section p {
   text-align: center;
 }
 
+#dashboard-section h3 {
+  margin-bottom: 4px;
+}
+
+.dashboard-page main {
+  max-width: 760px;
+}
+
+.dashboard-page section {
+  padding: 45px 40px;
+}
+
+.dashboard-actions {
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.dashboard-actions #adminNavigation[hidden] {
+  display: none;
+}
+
+.action-link {
+  display: block;
+  padding: 12px;
+  background: #4056b5;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.action-link:hover {
+  background: #263b80;
+}
+
+.action-link.secondary {
+  background: white;
+  color: #4056b5;
+  border: 1px solid #4056b5;
+}
+
+.action-link.secondary:hover {
+  background: #eef1fb;
+}
+
 #logoutBtn {
-  margin-top: 20px;
+  margin-top: 8px;
+  background: #6b7280;
+}
+
+#logoutBtn:hover {
+  background: #4b5563;
 }
 
 /* Mobile Responsive */

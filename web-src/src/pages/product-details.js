@@ -1,5 +1,8 @@
 import actions from '../config.json'
-import { getProductImage } from '../lib/productImages.js'
+import { getProductImage, handleImageError } from '../lib/productImages.js'
+import { initSiteNav } from '../lib/siteNav.js'
+
+initSiteNav()
 
 const container = document.getElementById('productDetails')
 
@@ -39,11 +42,9 @@ function displayProduct(product) {
   container.replaceChildren()
 
   const image = document.createElement('img')
-  image.src = getProductImage(product.productId)
+  image.src = getProductImage(product.productId, product.imageUrl)
   image.alt = product.name
-  image.onerror = () => {
-    image.style.display = 'none'
-  }
+  image.onerror = () => handleImageError(image, product.productId)
 
   const name = document.createElement('h2')
   name.textContent = product.name

@@ -1,0 +1,65 @@
+{
+  "_note": "url = target (AEM Edge Delivery Services, 301-redirects to an immutable media_ file; bytes verified identical to localFile). previousUrl = the earlier Parcel-hashed URL (App Builder static hosting), kept so migrate.js recognises records already migrated to it.",
+  "products": {
+    "MUG001": {
+      "localFile": "web-src/images/classic-ceramic-mug.jpg",
+      "url": "https://main--eds-batch2-arya--arya-kumari01.aem.live/images/classic-ceramic-mug.jpg",
+      "previousUrl": "https://266146-aryaecommappbuilder-stage.adobeio-static.net/classic-ceramic-mug.e8760a69.jpg"
+    },
+    "MUG002": {
+      "localFile": "web-src/images/pastel-pink-mug.jpg",
+      "url": "https://main--eds-batch2-arya--arya-kumari01.aem.live/images/pastel-pink-mug.jpg",
+      "previousUrl": "https://266146-aryaecommappbuilder-stage.adobeio-static.net/pastel-pink-mug.f61f8537.jpg"
+    },
+    "MUG003": {
+      "localFile": "web-src/images/double-wall-glass-cup.jpg",
+      "url": "https://main--eds-batch2-arya--arya-kumari01.aem.live/images/double-wall-glass-cup.jpg",
+      "previousUrl": "https://266146-aryaecommappbuilder-stage.adobeio-static.net/double-wall-glass-cup.cd7ddb6d.jpg"
+    },
+    "MUG004": {
+      "localFile": "web-src/images/insulated-travel-mug.jpg",
+      "url": "https://main--eds-batch2-arya--arya-kumari01.aem.live/images/insulated-travel-mug.jpg",
+      "previousUrl": "https://266146-aryaecommappbuilder-stage.adobeio-static.net/insulated-travel-mug.c80d7e2e.jpg"
+    },
+    "MUG005": {
+      "localFile": "web-src/images/cat-shaped-mug.jpg",
+      "url": "https://main--eds-batch2-arya--arya-kumari01.aem.live/images/cat-shaped-mug.jpg",
+      "previousUrl": "https://266146-aryaecommappbuilder-stage.adobeio-static.net/cat-shaped-mug.1818d2f2.jpg"
+    },
+    "MUG006": {
+      "localFile": "web-src/images/personalized-photo-mug.jpg",
+      "url": "https://main--eds-batch2-arya--arya-kumari01.aem.live/images/personalized-photo-mug.jpg",
+      "previousUrl": "https://266146-aryaecommappbuilder-stage.adobeio-static.net/personalized-photo-mug.ed65e2ca.jpg"
+    },
+    "MUG007": {
+      "localFile": "web-src/images/floral-tea-cup.jpg",
+      "url": "https://main--eds-batch2-arya--arya-kumari01.aem.live/images/floral-tea-cup.jpg",
+      "previousUrl": "https://266146-aryaecommappbuilder-stage.adobeio-static.net/floral-tea-cup.b379cb2a.jpg"
+    },
+    "MUG008": {
+      "localFile": "web-src/images/minimalist-matte-mug.jpg",
+      "url": "https://main--eds-batch2-arya--arya-kumari01.aem.live/images/minimalist-matte-mug.jpg",
+      "previousUrl": "https://266146-aryaecommappbuilder-stage.adobeio-static.net/minimalist-matte-mug.f4d36851.jpg"
+    },
+    "MUG009": {
+      "localFile": "web-src/images/heart-handle-mug.jpg",
+      "url": "https://main--eds-batch2-arya--arya-kumari01.aem.live/images/heart-handle-mug.jpg",
+      "previousUrl": "https://266146-aryaecommappbuilder-stage.adobeio-static.net/heart-handle-mug.5fecfc6c.jpg"
+    },
+    "MUG010": {
+      "localFile": "web-src/images/espresso-cup-set.jpg",
+      "url": "https://main--eds-batch2-arya--arya-kumari01.aem.live/images/espresso-cup-set.jpg",
+      "previousUrl": "https://266146-aryaecommappbuilder-stage.adobeio-static.net/espresso-cup-set.d795d076.jpg"
+    },
+    "MUG011": {
+      "localFile": "web-src/images/stainless-steel-cup.jpg",
+      "url": "https://main--eds-batch2-arya--arya-kumari01.aem.live/images/stainless-steel-cup.jpg",
+      "previousUrl": "https://266146-aryaecommappbuilder-stage.adobeio-static.net/stainless-steel-cup.8a88fba2.jpg"
+    },
+    "MUG012": {
+      "localFile": "web-src/images/vintage-coffee-mug.jpg",
+      "url": "https://main--eds-batch2-arya--arya-kumari01.aem.live/images/vintage-coffee-mug.jpg",
+      "previousUrl": "https://266146-aryaecommappbuilder-stage.adobeio-static.net/vintage-coffee-mug.06b85f8e.jpg"
+    }
+  }
+}
